@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacte | TCM Link</title>
+    <link rel="stylesheet" href="css/estil.css">
+</head>
+<body>
+    <div class="contenidor">
+        <header>
+            <p><a href="index.html"><img class="logo" src="img/logo-tcm-link.png" alt="Logotip de TCM Link"></a></p>
+            <p class="marca">TCM Link</p>
+            <p class="lema">Consultoria tecnològica i suport informàtic</p>
+            <nav>
+                <a class="enllac" href="index.html">Inici</a>
+                <a class="enllac" href="serveis.html">Serveis</a>
+                <a class="enllac" href="equip.html">Equip</a>
+                <a class="enllac" href="projectes.html">Projectes</a>
+                <a class="enllac actiu" href="contacte.html">Contacte</a>
+            </nav>
+        </header>
+        <main>
+            <p class="etiqueta">Parlem-ne</p>
+            <h1>Contacte</h1>
+            <p class="introduccio">Escriu-nos si vols més informació sobre el treball de TCM Link.</p>
+            <section>
+                <h2>Dades de contacte</h2>
+                <dl>
+                    <dt>Correu</dt>
+                    <dd><a href="mailto:info@tcmlink.es">info@tcmlink.es</a></dd>
+                    <dt>Web</dt>
+                    <dd><a href="https://tcmlink.com">tcmlink.com</a></dd>
+                    <dt>Instagram</dt>
+                    <dd><a href="https://www.instagram.com/tcmlink_es/">@tcmlink_es</a></dd>
+                    <dt>Lloc de referència</dt>
+                    <dd>TecnoCampus, Mataró · 08302</dd>
+                </dl>
+                <img class="foto mapa" src="img/ubicacio-tecnocampus.png" alt="Mapa de l’entorn del TecnoCampus de Mataró">
+                <p class="peu-foto">TecnoCampus · Mataró</p>
+            </section>
+            <section>
+                <h2>Formulari de contacte</h2>
+                <p>Deixa’ns el teu nom, el correu i el missatge. T’enviarem la resposta per correu electrònic.</p>
+                <form id="formulari-contacte" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="ACCESS_KEY_PENDENT">
+                    <input type="hidden" name="subject" value="Nou missatge des del formulari de contacte de TCM Link">
+                    <input type="hidden" name="from_name" value="TCM Link - Formulari de contacte">
+                    <input type="checkbox" name="botcheck" style="display: none;">
+                    <label for="nom">Nom</label>
+                    <input class="camp" type="text" id="nom" name="nom" autocomplete="name" required>
+                    <label for="correu">Correu electrònic</label>
+                    <input class="camp" type="email" id="correu" name="email" autocomplete="email" required>
+                    <label for="missatge">Missatge</label>
+                    <textarea class="camp" id="missatge" name="missatge" rows="4" required></textarea>
+                    <button class="envia" type="submit">Enviar missatge</button>
+                    <p id="resultat-formulari" class="nota-formulari" role="status" aria-live="polite"></p>
+                </form>
+                <p class="nota-formulari">El formulari envia el missatge sense obrir cap programa de correu.</p>
+            </section>
+        </main>
+        <footer>
+            <p class="marca-peu">TCM Link</p>
+            <p>Projecte intermodular de SMX · Freta · TecnoCampus de Mataró</p>
+            <p><a href="mailto:info@tcmlink.es">info@tcmlink.es</a> <a href="https://www.instagram.com/tcmlink_es/">Instagram @tcmlink_es</a></p>
+            <p><a href="https://tcmlink.com">tcmlink.com</a> · TecnoCampus, Mataró · 08302</p>
+        </footer>
+    </div>
+    <script>
+        const formulari = document.getElementById('formulari-contacte');
+        const resultat = document.getElementById('resultat-formulari');
+        const botoEnviar = formulari.querySelector('button[type="submit"]');
+
+        formulari.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            if (formulari.elements.access_key.value === 'ACCESS_KEY_PENDENT') {
+                resultat.textContent = 'Falta configurar la clau del formulari abans de poder enviar-lo.';
+                return;
+            }
+
+            botoEnviar.disabled = true;
+            botoEnviar.textContent = 'Enviant…';
+            resultat.textContent = 'S’està enviant el missatge…';
+
+            try {
+                const dades = Object.fromEntries(new FormData(formulari));
+                const resposta = await fetch(formulari.action, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(dades)
+                });
+                const respostaServidor = await resposta.json();
+
+                if (resposta.ok && respostaServidor.success) {
+                    resultat.textContent = 'Missatge enviat correctament. Gràcies!';
+                    formulari.reset();
+                } else {
+                    resultat.textContent = 'No s’ha pogut enviar el missatge. Comprova la configuració i torna-ho a provar.';
+                }
+            } catch (error) {
+                resultat.textContent = 'Hi ha hagut un error de connexió. Torna-ho a provar més tard.';
+            } finally {
+                botoEnviar.disabled = false;
+                botoEnviar.textContent = 'Enviar missatge';
+            }
+        });
+    </script>
+</body>
+</html>

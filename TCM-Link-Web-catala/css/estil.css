@@ -1,0 +1,335 @@
+body {
+    margin: 0;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.contenidor {
+    width: 92%;
+    margin: 0 auto;
+    background-color: #ffffff;
+}
+
+header {
+    margin: 0 0 24px;
+    background-color: #ffffff;
+    text-align: center;
+    border: 1px solid #e5e5ea;
+}
+
+.logo {
+    display: block;
+    width: 180px;
+    margin: 18px auto 4px;
+}
+
+.marca {
+    margin: 4px;
+    color: #26204f;
+    font-size: 1.3em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.lema {
+    margin: 4px;
+    color: #64646b;
+    font-size: 0.95em;
+}
+
+nav {
+    margin: 12px 0;
+}
+
+.enllac {
+    display: inline-block;
+    width: 92px;
+    margin: 5px 3px;
+    color: #315d9b;
+    text-decoration: none;
+    line-height: 2.2;
+}
+
+.enllac:hover, a:hover {
+    color: #563d82;
+    text-decoration: underline;
+}
+
+.actiu {
+    color: #26204f;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+main {
+    margin: 28px 4%;
+}
+
+h1 {
+    margin: 0.5em 0;
+    font-size: 2.35em;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+h2 {
+    margin: 0.7em 0;
+    font-size: 1.6em;
+}
+
+h3 {
+    margin: 0.7em;
+    font-size: 1.15em;
+}
+
+p {
+    margin: 0.8em;
+}
+
+ul, ol {
+    margin: 1em 2em;
+}
+
+.portada {
+    margin: 22px 0 36px;
+    background-color: #f5f7fb;
+    text-align: center;
+    border: 1px solid #e7e9ef;
+}
+
+.etiqueta {
+    margin: 1.2em 0 0.3em;
+    color: #5273a5;
+    font-size: 0.9em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.introduccio {
+    width: 82%;
+    margin: 0.8em auto 1.4em;
+    color: #555860;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+section {
+    margin: 28px 0;
+}
+
+.caixa {
+    display: inline-block;
+    width: 45%;
+    margin: 1%;
+    vertical-align: top;
+    background-color: #f5f7fb;
+    border: 1px solid #e7e9ef;
+}
+
+.caixa h2, .caixa h3, .caixa p {
+    margin: 0.8em;
+}
+
+.nota, .resum {
+    margin: 24px 0;
+    background-color: #f5f7fb;
+    border: 1px solid #dfe3eb;
+}
+
+.boto {
+    display: inline-block;
+    margin: 8px;
+    background-color: #26204f;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    line-height: 2.6;
+}
+
+.boto:hover {
+    background-color: #315d9b;
+    color: #ffffff;
+}
+
+.secundari {
+    background-color: #e8edf5;
+    color: #26204f;
+}
+
+.foto {
+    display: block;
+    width: 70%;
+    margin: 16px auto;
+    border: 1px solid #e5e5ea;
+}
+
+.imatge-portada {
+    width: 78%;
+}
+
+.imatge-cas {
+    width: 65%;
+}
+
+.mapa {
+    width: 58%;
+}
+
+.planol {
+    width: 78%;
+}
+
+.diagrama {
+    width: 68%;
+}
+
+.tauleta {
+    width: 34%;
+}
+
+.logotip-eatit {
+    width: 22%;
+}
+
+.campanya-quadrada {
+    width: 72%;
+}
+
+.campanya-vertical {
+    width: 48%;
+}
+
+.peu-foto {
+    color: #64646b;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.index-casos {
+    margin: 22px 0;
+    text-align: center;
+}
+
+.index-casos a {
+    display: inline-block;
+    margin: 6px 10px;
+    color: #315d9b;
+}
+
+.cas {
+    margin: 34px 0;
+    background-color: #f8f9fb;
+    border: 1px solid #e5e5ea;
+}
+
+.cas h2 {
+    margin: 0.5em;
+}
+
+.resum {
+    margin: 18px 1%;
+}
+
+table {
+    width: 100%;
+    margin: 18px 0;
+    border: 1px solid #dfe3eb;
+    border-collapse: collapse;
+}
+
+caption {
+    margin: 8px;
+    color: #26204f;
+    font-weight: bold;
+    text-align: left;
+}
+
+th, td {
+    border: 1px solid #dfe3eb;
+    text-align: left;
+    text-indent: 0.4em;
+    line-height: 1.8;
+}
+
+th {
+    background-color: #e8edf5;
+    color: #26204f;
+}
+
+td {
+    background-color: #ffffff;
+}
+
+dl {
+    margin: 16px 1em;
+}
+
+dt {
+    color: #26204f;
+    font-weight: bold;
+}
+
+dd {
+    margin: 0 0 12px 1.3em;
+}
+
+form {
+    margin: 22px 1%;
+}
+
+label {
+    display: block;
+    margin: 14px 0 4px;
+    color: #26204f;
+    font-weight: bold;
+}
+
+.camp {
+    display: block;
+    width: 96%;
+    margin: 4px 0 12px;
+    color: #1d1d1f;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
+    line-height: 1.5;
+    border: 1px solid #b8bfcc;
+}
+
+.envia {
+    display: block;
+    width: 190px;
+    margin: 18px 0;
+    background-color: #26204f;
+    color: #ffffff;
+    font-size: 1em;
+    line-height: 2.6;
+    border: 1px solid #26204f;
+}
+
+.nota-formulari {
+    color: #64646b;
+    font-size: 0.9em;
+}
+
+footer {
+    margin: 30px 0 0;
+    background-color: #26204f;
+    color: #f5f5f7;
+    text-align: center;
+}
+
+.marca-peu {
+    color: #ffffff;
+    font-size: 1.25em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: #b7c9e8;
+}
